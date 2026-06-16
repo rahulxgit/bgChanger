@@ -1,40 +1,54 @@
 import { useState } from "react";
 
 function App() {
-  // State to manage the background color and trigger UI updates
+  // State variable to store the current background color
+  // Updating this state automatically re-renders the UI
   const [color, setColor] = useState("olive");
 
   return (
     <>
-      {/* Apply the selected background color dynamically */}
+      {/* Apply the selected color as the page background */}
       <div
-        style={{
-          // First {} indicates JSX expression, second {} represents a JavaScript object
-          backgroundColor: color,
-          width: "100%",
-          height: "100vh",
-        }}
+        className="w-full h-screen duration-200"
+        style={{ backgroundColor: color }}
       >
-        {/* In production applications, consider rendering buttons dynamically using an array and map() for better scalability and maintainability */}
+        {/* Container for color buttons */}
+        <div className="fixed flex flex-wrap justify-center bottom-12 inset-x-0 px-2">
+          
+          {/* Button toolbar */}
+          <div className="flex flex-wrap justify-center gap-3 shadow-lg bg-white px-3 py-2 rounded-3xl">
 
-        <button onClick={() => setColor("orange")}>
-          Orange
-        </button>
+            {/* Red button */}
+            <button
+              onClick={() => setColor("red")} // onClick expects a function; setColor("red") runs when clicked
+              className="outline-none px-4 py-1 rounded-full text-white shadow-lg"
+              style={{ backgroundColor: "red" }}
+            >
+              Red
+            </button>
 
-        <button onClick={() => setColor("red")}>
-          Red
-        </button>
+            {/* Green button */}
+            <button
+              onClick={() => setColor("green")}
+              className="outline-none px-4 py-1 rounded-full text-white shadow-lg"
+              style={{ backgroundColor: "green" }}
+            >
+              Green
+            </button>
 
-        <button onClick={() => setColor("pink")}>
-          Pink
-        </button>
+            {/* Blue button */}
+            <button
+              onClick={() => setColor("blue")}
+              className="outline-none px-4 py-1 rounded-full text-white shadow-lg"
+              style={{ backgroundColor: "blue" }}
+            >
+              Blue
+            </button>
 
-        <button onClick={() => setColor("blue")}>
-          Blue
-        </button>
+          </div>
+        </div>
       </div>
     </>
-
   );
 }
 
