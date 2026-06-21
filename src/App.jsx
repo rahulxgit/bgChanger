@@ -45,6 +45,24 @@ function App() {
               Blue
             </button>
 
+            {/* Yellow button */}
+            <button
+              onClick={() => setColor("yellow")}
+              className="outline-none px-4 py-1 rounded-full text-black shadow-lg"
+              style={{ backgroundColor: "yellow" }}
+            >
+              Yellow
+            </button>
+
+            {/* Purple button */}
+            <button
+              onClick={() => setColor("purple")}
+              className="outline-none px-4 py-1 rounded-full text-white shadow-lg"
+              style={{ backgroundColor: "purple" }}
+            >
+              Purple
+            </button>
+
           </div>
         </div>
       </div>
